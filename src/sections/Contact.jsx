@@ -46,7 +46,7 @@ function Contact() {
           <ul className="space-y-4">
             <li className="flex flex-col">
               <span className="text-gray-400">My email :</span>
-              yousefdeved@gmail.com
+              yyousefsobhyy@gmail.com
             </li>
             <li className="flex flex-col">
               <span className="text-gray-400">My phone :</span>0101 3555 036
