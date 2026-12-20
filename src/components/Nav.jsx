@@ -1,59 +1,26 @@
 import { useEffect, useState } from "react";
 
-function Nav({ className }) {
-  const [active, setActive] = useState("project");
-
+const links = [["home", "Home"], ["skills", "Skills"], ["projects", "Projects"], ["contact", "Contact"]];
+function Nav() {
+  const [active, setActive] = useState("home");
   useEffect(() => {
-    const sections = document.querySelectorAll("section");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      // { threshold: 0.3},
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
-
-    const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 70);
+    const update = () => {
+      let current = "home";
+      for (const [id] of links) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 150) current = id;
+      }
+      setActive(current);
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
-  return (
-    <nav
-      className={`navbar ${scrolled ? "scrolled" : ""}  text-white w-full justify-center flex md:gap-15 gap-7 items-center py-4.5 duration-300 min-h-16 h-auto ${className}`}
-    >
-      <a className={active === "home" ? "active" : ""} href="#home">
-        Home
-      </a>
-
-      <a className={active === "skills" ? "active" : ""} href="#skills">
-        Skills
-      </a>
-
-      <a className={active === "projects" ? "active" : ""} href="#projects">
-        Projects
-      </a>
-
-      <a className={active === "contact" ? "active" : ""} href="#contact">
-        Contact
-      </a>
-    </nav>
-  );
+  return <header className="site-header"><div className="nav-shell">
+    <a className="wordmark" href="#home" aria-label="Yousef Sobhy home">YS<span>.</span></a>
+    <nav aria-label="Main navigation">{links.map(([id, label]) =>
+      <a key={id} href={`#${id}`} className={active === id ? "active" : ""} aria-current={active === id ? "location" : undefined}>{label}</a>
+    )}</nav>
+  </div></header>;
 }
-
 export default Nav;

@@ -5,16 +5,7 @@ import Projects from "../sections/Projects";
 import Skills from "../sections/Skills";
 import Nav from "../components/Nav";
 
-function Applayout(){
-  return (
-    <div>
-        <Landing/>
-        <Skills/>
-        <Projects/>
-        <Contact/>
-        <Footer/>
-    </div>
-  );
-};
-
+function Applayout() {
+  return <><Nav /><main><Landing /><Skills /><Projects /><Contact /></main><Footer /></>;
+}
 export default Applayout;
