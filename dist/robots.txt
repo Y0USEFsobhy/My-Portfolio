@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-portfolio-y0usefsobhys-projects.vercel.app/sitemap.xml

@@ -8,7 +8,7 @@ function BorderGlowProjects({children,className}) {
       backgroundColor="#130b1f"
       borderRadius={14}
       glowRadius={40}
-      glowIntensity={1}
+      glowIntensity={3}
       coneSpread={25}
       animated={true}
       colors={["#c084fc", "#f472b6", "#38bdf8"]}

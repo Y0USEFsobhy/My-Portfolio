@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Particles from "../library/Particles";
 import RotatingText from "../library/RotaingText";
 import Button from "../components/Button";
-import BorderGlowProjects from "../components/BorderGlowProjects";
+
 function Landing() {
   return (
     <section id="home" className="flex flex-col my-10">
@@ -24,17 +24,21 @@ function Landing() {
       <div className="absolute flex md:flex-row flex-col md:gap-0 gap-10 items-center justify-between w-full text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 lg:px-30 md:px-10 px-5 lg:mt-10 md:mt-33 sm:mt-33 mt-10">
         <div id="right" className="md:w-3/4 w-full">
           <div className="flex items-center gap-2 md:text-4xl text-2xl font-bold">
-            I'am Yousef -
+            I'm Yousef -
             <RotatingText
               texts={[
                 "React Developer ",
-                "Front End",
-                "solving problems",
+                "Front-End Engineer",
                 "creating!",
                 "solving",
                 "Learing",
                 "Coding",
                 "joe",
+                "Problem Solver",
+                "Creative Thinker",
+                "Building Modern Web Apps",
+                "Always Learning",
+                "Turning Ideas Into Code",
               ]}
               mainClassName="px-2 sm:px-2 md:px-3 items-center bg-white md:text-4xl text-xl text-black overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
               staggerFrom={"last"}
@@ -55,26 +59,26 @@ function Landing() {
             full-stack developer.
           </p>
           <a href="/files/Yousef Sobhy CV.pdf" download className="w-fit block">
-          <Button icon={"downloud"}>Downloud CV</Button>
+            <Button icon={"downloud"}>Downloud CV</Button>
           </a>
         </div>
 
-          <div
-            id="left"
-            className=" md:w-1/4 justify-center w-full flex md:justify-end"
-          >
-        {/* <BorderGlowProjects className={"h-full bg-red-600 "}> */}
-            <img
-                // width={200}
-                // height={200}
-              src="IMG_20241027_113425_779_2.jpg"
-              alt="profile"
-              className="
+        <div
+          id="left"
+          className=" md:w-1/4 justify-center w-full flex md:justify-end"
+        >
+          {/* <BorderGlowProjects className={"h-full bg-red-600 "}> */}
+          <img
+            // width={200}
+            // height={200}
+            src="IMG_20241027_113425_779_2.jpg"
+            alt="profile"
+            className="
               
                hover:after:animate-pulse
               w-[70%] md:w-62.5 m-0 lg:scale-125 scale-110 rounded-xl md:mr-10 border-2 border-white"
-            />
-            {/* <img
+          />
+          {/* <img
                 // width={200}
                 // height={200}
               src="for small screen.jpg"
@@ -84,8 +88,8 @@ function Landing() {
                hover:after:animate-pulse
               w-[70%] md:w-62.5 m-0 lg:scale-125 scale-110 rounded-xl md:mr-10 border-2 border-white"
             /> */}
-        {/* </BorderGlowProjects> */}
-          </div>
+          {/* </BorderGlowProjects> */}
+        </div>
       </div>
     </section>
   );

@@ -1,57 +1,100 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 
-function Nav({ className }) {
-  const [active, setActive] = useState("project");
 
-  useEffect(() => {
-    const sections = document.querySelectorAll("section");
+const links = [
+  { id: "home", label: "Home" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      // { threshold: 0.3},
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
-
-    const [scrolled, setScrolled] = useState(false);
+function Nav() {
+  const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const locked = useRef(false);
+  const timer = useRef();
 
   useEffect(() => {
-    const handleScroll = () => {
+    const update = () => {
       setScrolled(window.scrollY > 70);
+      if (locked.current) {
+        // a click-initiated scroll is running; unlock once it settles
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => (locked.current = false), 150);
+        return;
+      }
+      let current = "home";
+      for (const { id } of links) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.body.scrollHeight - 2
+      ) {
+        current = links[links.length - 1].id;
+      }
+      setActive(current);
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      clearTimeout(timer.current);
+    };
   }, []);
+
+  const handleClick = (id) => {
+    setActive(id);
+    locked.current = true; 
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => (locked.current = false), 150);
+  };
+
   return (
     <nav
-      className={`navbar ${scrolled ? "scrolled" : ""}  text-white w-full justify-center flex md:gap-15 gap-7 items-center py-4.5 duration-300 min-h-16 h-auto ${className}`}
+      aria-label="Main navigation"
+      className={` fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-full 
+        `}
     >
-      <a className={active === "home" ? "active" : ""} href="#home">
-        Home
-      </a>
-
-      <a className={active === "skills" ? "active" : ""} href="#skills">
-        Skills
-      </a>
-
-      <a className={active === "projects" ? "active" : ""} href="#projects">
-        Projects
-      </a>
-
-      <a className={active === "contact" ? "active" : ""} href="#contact">
-        Contact
-      </a>
+      <GlassCard live blur={2} tint={scrolled ? 0.5 : 0.3} className="p-2  border-0 outline-none">
+        <div
+          role="tablist"
+          aria-label="Page sections"
+          className=" relative isolate items-center flex  "
+        >
+          <GlassLens value={active} />
+          {links.map(({ id, label }) => {
+            const selected = active === id;
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                role="tab"
+                aria-selected={selected}
+                onClick={() => handleClick(id)}
+                onContextMenu={(e) => e.preventDefault()}
+                className={`no-hold-btn relative  rounded-full px-4 py-2  text-sm font-medium no-underline
+                ${selected ? "text-black" : "text-black"}`}
+              >
+                {selected && (
+                  <span tinted
+                  data-glass-highlight
+                    className="absolute inset-0 rounded-full bg-[#404040]/60  [[data-glass-moving]_&]:opacity-0"
+                    />
+                  )}
+                <span className={`relative  ${selected ? "" : "opacity-70"} `}>
+                  {label}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </GlassCard>
     </nav>
   );
 }

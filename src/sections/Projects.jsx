@@ -25,7 +25,7 @@ A role-based web app that helps nursery owners, teachers and parents manage chil
             <div className="flex gap-5">
               <Button icon={"live"}>
                 <a
-                  href="https://sproutcareebeta.vercel.app"
+                  href="https://sproutcareebeta-git-version-2-y0usefsobhys-projects.vercel.app/"
                   target="_blank"
                 >
                   Live demo
