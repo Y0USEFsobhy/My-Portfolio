@@ -58,7 +58,7 @@ function Landing() {
             planning to expand into back-end development and grow into a
             full-stack developer.
           </p>
-          <a href="/files/Yousef Sobhy CV.pdf" download className="w-fit block">
+          <a href="/files/Yousef Sobhy CV .pdf" download="Yousef-Sobhy-CV.pdf" className="w-fit block">
             <Button icon={"downloud"}>Downloud CV</Button>
           </a>
         </div>
