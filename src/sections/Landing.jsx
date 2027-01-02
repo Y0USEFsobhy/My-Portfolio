@@ -24,7 +24,7 @@ function Landing() {
       <div className="absolute flex md:flex-row flex-col md:gap-0 gap-10 items-center justify-between w-full text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 lg:px-30 md:px-10 px-5 lg:mt-10 md:mt-33 sm:mt-33 mt-10">
         <div id="right" className="md:w-3/4 w-full">
           <div className="flex items-center gap-2 md:text-4xl text-2xl font-bold">
-            I'm Yousef -
+            I'm Youssef -
             <RotatingText
               texts={[
                 "React Developer ",
